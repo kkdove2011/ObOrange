@@ -58,9 +58,12 @@ a stable charcoal surface with clear token separation.
 
 ObOrange coordinates Mermaid nodes, connections, labels, groups, notes, and
 chart colors with the theme's mineral palette in both light and dark modes.
-Style Settings can independently limit the maximum diagram width and height;
-choose **Unrestricted** for either dimension to preserve Mermaid's natural
-rendered size.
+Obsidian 1.15 and later use the built-in Pele renderer. ObOrange also supports
+older Obsidian versions with the legacy Mermaid renderer.
+
+Style Settings can independently limit the maximum diagram width and height.
+**Unrestricted** removes the theme's limit for that dimension. Pele's native
+responsive layout still fits the note, and small diagrams retain their natural size.
 
 ```mermaid
 flowchart LR

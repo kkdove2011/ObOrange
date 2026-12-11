@@ -1,7 +1,6 @@
 /* ObOrange Mermaid — Mineral Balanced */
 
 body.theme-light .mermaid {
-  --mm-canvas: transparent;
   --mm-surface: var(--background-primary-alt, #f8f7f5);
   --mm-surface-raised: var(--background-primary, #fffefc);
   --mm-cluster: var(--background-primary-alt, #f8f7f5);
@@ -26,14 +25,13 @@ body.theme-light .mermaid {
   --mm-note-border: var(--h2-color, #d68a3e);
 }
 
-body.theme-dark .mermaid {
+body.theme-dark .mermaid > svg:not(.pele) {
   --h1-color: #dc5a68;
   --h2-color: #d68a3e;
   --h3-color: #7fa64a;
   --h4-color: #2f9b91;
   --h5-color: #4b89b8;
   --h6-color: #9866ba;
-  --mm-canvas: #fffefc;
   --mm-surface: #f8f7f5;
   --mm-surface-raised: #fffefc;
   --mm-cluster: #f8f7f5;
@@ -58,15 +56,6 @@ body.theme-dark .mermaid {
   --mm-note-border: #d68a3e;
   color-scheme: light;
   color: var(--mm-text);
-  box-sizing: border-box;
-  overflow: auto;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-
-body.theme-dark .mermaid svg {
   background: transparent;
   border-radius: 14px;
 }
@@ -78,9 +67,9 @@ body.theme-dark .mermaid svg {
   margin-inline: auto;
 }
 
-.mermaid svg {
+.mermaid > svg:not(.pele) {
   display: block;
-  width: 100% !important;
+  width: auto !important;
   height: auto !important;
   max-width: 100%;
   max-height: var(--mm-diagram-max-height) !important;
@@ -101,7 +90,7 @@ body.theme-dark .mermaid svg {
   ry: 8px;
 }
 
-.mermaid :is(.label, .nodeLabel, .cluster-label, .edgeLabel, .messageText, .loopText, .noteText, .taskText, .taskTextOutsideRight, .taskTextOutsideLeft, .classText, .stateLabel, text) {
+.mermaid > svg:not(.pele) :is(.label, .nodeLabel, .cluster-label, .edgeLabel, .messageText, .loopText, .noteText, .taskText, .taskTextOutsideRight, .taskTextOutsideLeft, .classText, .stateLabel, text) {
   color: var(--mm-text) !important;
   fill: var(--mm-text) !important;
 }
@@ -246,3 +235,65 @@ body.theme-dark .mermaid svg {
 .mermaid g.slice:nth-of-type(6n + 4) path { fill: var(--h4-color) !important; }
 .mermaid g.slice:nth-of-type(6n + 5) path { fill: var(--h5-color) !important; }
 .mermaid g.slice:nth-of-type(6n) path { fill: var(--h6-color) !important; }
+
+/* Obsidian 1.15+ maps these variables to Pele's SVG and zoom controls. */
+:is(.theme-light, .theme-dark) .mermaid {
+  --mermaid-background: var(--background-primary);
+  --mermaid-text-color: var(--text-normal);
+  --mermaid-muted-color: var(--text-muted);
+  --mermaid-line-color: color-mix(in srgb, var(--text-normal) 64%, var(--background-primary));
+  --mermaid-border-color: color-mix(in srgb, var(--text-normal) 38%, var(--background-primary));
+  --mermaid-surface: var(--background-primary-alt);
+  --mermaid-surface-alt: color-mix(in srgb, var(--text-normal) 9%, var(--background-primary));
+  --mermaid-accent: var(--interactive-accent);
+  --mermaid-critical: var(--mermaid-color-1);
+  --mermaid-radius: 8px;
+  --mermaid-title-weight: var(--font-semibold, 600);
+  --mermaid-color-1: var(--h1-color);
+  --mermaid-color-2: var(--h2-color);
+  --mermaid-color-3: var(--h3-color);
+  --mermaid-color-4: var(--h4-color);
+  --mermaid-color-5: var(--h5-color);
+  --mermaid-color-6: var(--h6-color);
+  --mermaid-color-7: var(--color-pink);
+  --mermaid-color-8: var(--color-cyan);
+}
+
+/* Keep Pele's inline sizing available for zoom and pan. */
+.mermaid > svg.pele {
+  display: block;
+  width: auto;
+  max-height: var(--mm-diagram-max-height);
+  margin-inline: auto;
+}
+
+/* Set local SVG variables so explicit style/classDef declarations still win. */
+.mermaid .pele :is(.pele-node.primary, .pele-node.danger, .pele-actor-participant) {
+  --_b: var(--mermaid-color-1);
+}
+
+.mermaid .pele :is(.pele-node.warning, .pele-notes) {
+  --_b: var(--mermaid-color-2);
+}
+
+.mermaid .pele .pele-node.success {
+  --_b: var(--mermaid-color-3);
+}
+
+.mermaid .pele .pele-node.secondary {
+  --_b: var(--mermaid-color-4);
+}
+
+.mermaid .pele :is(.pele-node.info, .pele-activations) {
+  --_b: var(--mermaid-color-5);
+}
+
+.mermaid .pele :is(.pele-node.primary, .pele-node.danger, .pele-node.warning, .pele-node.success,
+  .pele-node.secondary, .pele-node.info, .pele-actor-participant, .pele-activations) {
+  --_s: color-mix(in srgb, var(--mermaid-background), var(--_b) 14%);
+  --_a: var(--_s);
+}
+
+.mermaid .pele .pele-notes {
+  --_a: color-mix(in srgb, var(--mermaid-background), var(--_b) 14%);
+}
